@@ -9,8 +9,8 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "knip": "^6.45.1",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0"
+    "knip": "^6.48.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
   }
 }
