@@ -79,7 +79,8 @@ def rest(path: str, *, auth: bool = True) -> list[dict]:
 def graphql(query: str) -> dict:
     res, _ = request("https://api.github.com/graphql", {"query": query})
     if res.get("errors"):
-        sys.exit(f"GraphQL error: {res['errors']}")
+        msg = f"GraphQL error: {res['errors']}"
+        raise RuntimeError(msg)
     return res["data"]
 
 
@@ -103,6 +104,26 @@ def search_and_commits(years: list[int]) -> tuple[list[int], list[int], list[int
         issues.append(d["issue"]["issueCount"])
         commits.append(d["commit"]["contributionsCollection"]["totalCommitContributions"])
     return prs, issues, commits
+
+
+def public_gist_dates() -> list[str]:
+    # the REST gists API rejects the Actions GITHUB_TOKEN (an installation token) with 403, and
+    # unauthenticated calls share the runner IP's 60 req/h limit, so ask GraphQL first
+    dates: list[str] = []
+    cursor = "null"
+    try:
+        while cursor:
+            gists = graphql(
+                f'{{ user(login: "{USER}") {{ gists(privacy: PUBLIC, first: 100, after: {cursor}) '
+                "{ nodes { createdAt } pageInfo { hasNextPage endCursor } } } }"
+            )["user"]["gists"]
+            dates += [g["createdAt"] for g in gists["nodes"]]
+            page = gists["pageInfo"]
+            cursor = json.dumps(page["endCursor"]) if page["hasNextPage"] else ""
+    except (urllib.error.HTTPError, RuntimeError) as e:
+        print(f"gists: GraphQL failed ({e}), falling back to unauthenticated REST")
+        return [g["created_at"] for g in rest(f"/users/{USER}/gists?per_page=100", auth=False) if g["public"]]
+    return dates
 
 
 def pypi_first_uploads() -> list[str]:
@@ -204,15 +225,14 @@ def update_sitemap(paths: list[str], today: str) -> None:
 
 def update_activity(repos: list[dict], today: str) -> None:
     years = list(range(FIRST_YEAR, int(today[:4]) + 1))
-    # the gists API rejects the Actions GITHUB_TOKEN (an installation token) with 403
-    gists = rest(f"/users/{USER}/gists?per_page=100", auth=False)
+    gists = public_gist_dates()
     prs, issues, commits = search_and_commits(years)
     bars = {
         "New repos": per_year([r["created_at"] for r in repos if not r["fork"]], years),
         "PRs to other repos": prs,
         "Issues to other repos": issues,
         "New PyPI packages": per_year(pypi_first_uploads(), years),
-        "Public gists": per_year([g["created_at"] for g in gists if g["public"]], years),
+        "Public gists": per_year(gists, years),
         "Public commits": commits,
     }
 
