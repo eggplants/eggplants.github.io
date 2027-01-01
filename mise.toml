@@ -2,7 +2,6 @@
 minimum_release_age = "7d"
 
 [tools]
-pinact = "5.0.2" # [skip ci]
 node = "26"
 pnpm = "12"
 python = "3.15.3"
@@ -35,7 +34,3 @@ run = "python3 scripts/update.py"
 [tasks.serve]
 description = "Serve ./docs at http://localhost:8000"
 run = "python3 -m http.server --directory docs 8000"
-
-[tasks.pinup]
-description = "Update the pinned action digests"
-run = "pinact run -u --min-age 7"
