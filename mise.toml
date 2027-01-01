@@ -3,7 +3,7 @@ minimum_release_age = "7d"
 
 [tools]
 # https://github.com/yarnpkg/berry/issues/7182
-"npm:renovate" = { version = "45.51.3", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] } # [skip ci]
+"npm:renovate" = { version = "45.51.4", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] } # [skip ci]
 pinact = "5.0.2" # [skip ci]
 node = "24"
 pnpm = "12"
