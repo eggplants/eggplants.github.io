@@ -10,15 +10,15 @@
 
   // YEARS and BARS are rewritten by scripts/update.py, one row per line
   // oxfmt-ignore
-  const YEARS = ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+  const YEARS = ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027"];
   // oxfmt-ignore
   const BARS = [
-    [["新規の自作リポジトリ", "New repos"], ["fork を除く", "excluding forks"], [1, 15, 35, 66, 30, 14, 10, 5, 27]],
-    [["外部への PR", "PRs to other repos"], null, [0, 12, 43, 148, 151, 39, 31, 107, 26]],
-    [["外部への Issue", "Issues to other repos"], null, [0, 4, 86, 101, 126, 46, 54, 126, 73]],
-    [["PyPI の新規パッケージ", "New PyPI packages"], null, [0, 0, 4, 12, 16, 7, 5, 1, 13]],
-    [["公開 gist", "Public gists"], null, [0, 85, 93, 116, 33, 12, 38, 11, 21]],
-    [["公開 commit", "Public commits"], null, [11, 317, 1023, 1960, 1635, 1260, 1316, 975, 1702]],
+    [["新規の自作リポジトリ", "New repos"], ["fork を除く", "excluding forks"], [1, 14, 34, 66, 30, 14, 10, 5, 42, 0]],
+    [["外部への PR", "PRs to other repos"], null, [0, 12, 43, 148, 151, 39, 31, 107, 35, 0]],
+    [["外部への Issue", "Issues to other repos"], null, [0, 4, 86, 101, 126, 46, 54, 126, 79, 0]],
+    [["PyPI の新規パッケージ", "New PyPI packages"], null, [0, 0, 4, 12, 16, 7, 5, 1, 14, 0]],
+    [["公開 gist", "Public gists"], null, [0, 85, 94, 116, 33, 12, 38, 11, 22, 0]],
+    [["公開 commit", "Public commits"], null, [11, 316, 1021, 1950, 1619, 1260, 1309, 967, 2405, 0]],
   ];
 
   // [name, language, tags, [ja, en], created year, repo (default: eggplants/<name>)]
@@ -274,7 +274,7 @@
     YEARS.forEach((y, i) => {
       const partial = i === YEARS.length - 1;
       const d = el("div", "yhead" + (partial ? " partial" : ""), "’" + y.slice(2));
-      if (partial) d.title = "– 2026-11-19";
+      if (partial) d.title = "– 2027-01-01";
       h.appendChild(d);
     });
     grid.appendChild(h);

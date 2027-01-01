@@ -4,6 +4,7 @@
 [![update.yml](https://github.com/eggplants/eggplants.github.io/actions/workflows/update.yml/badge.svg)](https://github.com/eggplants/eggplants.github.io/actions/workflows/update.yml)
 
 - <https://egpl.dev/afxdl>
+- <https://egpl.dev/ai-coded-badge>
 - <https://egpl.dev/anal>
 - <https://egpl.dev/cfts-solver>
 - <https://egpl.dev/cookiecutter-python>
@@ -13,6 +14,7 @@
 - <https://egpl.dev/dojinvoice_db>
 - <https://egpl.dev/edcb-bridge>
 - <https://egpl.dev/eijiro-to-sqlite>
+- <https://egpl.dev/findap>
 - <https://egpl.dev/gemini>
 - <https://egpl.dev/get-pixivpy-token>
 - <https://egpl.dev/getjmanga>
@@ -20,6 +22,7 @@
 - <https://egpl.dev/ghitter>
 - <https://egpl.dev/godlo>
 - <https://egpl.dev/gw2aws>
+- <https://egpl.dev/handbooks>
 - <https://egpl.dev/install-playwright-python>
 - <https://egpl.dev/jason-json>
 - <https://egpl.dev/kdg-list>
@@ -34,6 +37,8 @@
 - <https://egpl.dev/pixiv-bulk-downloader>
 - <https://egpl.dev/pyjlyric>
 - <https://egpl.dev/pyproject-fmt-py>
+- <https://egpl.dev/pythoris>
+- <https://egpl.dev/rev-awesome-list>
 - <https://egpl.dev/rqw>
 - <https://egpl.dev/saizeriya>
 - <https://egpl.dev/sb2n>
@@ -62,7 +67,6 @@
 - <https://egpl.dev/jma-api-doc>
 - <https://egpl.dev/kdb-tabulator>
 - <https://egpl.dev/leap-day-correct-anchored>
-- <https://egpl.dev/ls-dlp>
 - <https://egpl.dev/my-best-python-project>
 - <https://egpl.dev/nowlibcraw>
 - <https://egpl.dev/pimg>
